@@ -1,0 +1,258 @@
+<!DOCTYPE html>
+<html lang="ko"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>열린잔디: 88잔디마당 이용 안내와 대관 일정 비교</title>
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/gh/orioncactus/pretendard@v1.3.9/dist/web/variable/pretendardvariable-dynamic-subset.min.css">
+<style>
+/* 공원 안내 표지판(짙은 초록 판, 흰 글씨, 안쪽 흰 테두리)을 화면의 중심 장치로 쓴다.
+   표지판은 한 곳(날짜 결과)에만 쓰고 나머지는 조용한 업무 화면으로 둔다. */
+:root{
+--ground:#EEF1EA;--paper:#FFFFFF;--ink:#16241B;--mut:#56655A;--line:#D5DCD2;
+--sign:#1D5A39;--sign-2:#164A2E;
+--open:#2F9E44;--closed:#C9B9A5;--build:#6B4F36;--ev:#E8590C;--chk:#F2C230;--pad:#F7B98F;
+--r-plate:14px;--r-ctl:8px}
+*{box-sizing:border-box;min-width:0}
+html{scroll-behavior:smooth}
+@media (prefers-reduced-motion:reduce){html{scroll-behavior:auto}}
+body{margin:0;background:var(--ground);color:var(--ink);font:16px/1.65 "Pretendard Variable",Pretendard,"맑은 고딕","Malgun Gothic",system-ui,sans-serif;word-break:keep-all;overflow-x:clip}
+a{color:var(--sign)}
+.wrap{max-width:1160px;margin:0 auto;padding:0 max(4vw,16px)}
+header.top{background:var(--paper);border-bottom:1px solid var(--line)}
+header.top .wrap{display:flex;flex-wrap:wrap;align-items:center;gap:6px 28px;padding-block:14px}
+.brand{display:flex;align-items:baseline;gap:12px;margin-right:auto}
+.brand b{font-size:22px;font-weight:800;letter-spacing:-0.02em;color:var(--sign)}
+.brand span{font-size:15px;color:var(--mut)}
+nav a{font-size:15px;text-decoration:none;color:var(--ink);padding:10px 2px;margin-right:14px;display:inline-block}
+nav a:hover{color:var(--sign);text-decoration:underline;text-underline-offset:5px}
+.disclaim{font-size:13px;color:var(--mut);padding:0;margin:0 0 18px;max-width:none}
+section{padding:48px 0}
+section+section{border-top:1px solid var(--line)}
+h1{font-size:clamp(26px,3.2vw,38px);line-height:1.2;letter-spacing:-0.025em;font-weight:800;margin:0 0 14px}
+h2{font-size:clamp(22px,2.6vw,28px);line-height:1.3;letter-spacing:-0.02em;font-weight:750;margin:0 0 10px}
+h3{font-size:17px;font-weight:700;margin:24px 0 6px}
+p{max-width:62ch;margin:8px 0}
+.mut{color:var(--mut);font-size:14px}
+.purpose{font-size:17px;font-weight:650;color:var(--sign);margin:0 0 6px}
+/* hero */
+.hero{display:grid;grid-template-columns:minmax(0,11fr) minmax(0,10fr);grid-template-areas:'intro side' 'cal side';gap:8px 40px;align-items:start}
+.intro{grid-area:intro}h1 span{display:inline-block}.disclaim{text-wrap:pretty}p,.note,.lede{text-wrap:pretty}.side{grid-area:side}.calbox{grid-area:cal}
+@media(max-width:860px){.hero{grid-template-columns:1fr;grid-template-areas:'intro' 'side' 'cal';gap:20px}}
+.pick{display:flex;flex-wrap:wrap;gap:8px;align-items:end;margin:18px 0 8px}
+.pick label{display:grid;gap:4px;font-size:14px;color:var(--mut)}
+input,select{font:inherit;font-size:16px;min-height:44px;padding:6px 10px;border:1px solid #AEB9AC;border-radius:var(--r-ctl);background:var(--paper);color:var(--ink)}
+.chip{font:inherit;font-size:15px;min-height:44px;padding:6px 14px;border:1px solid #AEB9AC;border-radius:999px;background:var(--paper);color:var(--ink);cursor:pointer}
+.chip:hover{border-color:var(--sign);color:var(--sign)}
+:focus-visible{outline:3px solid var(--chk);outline-offset:2px}
+/* 표지판 */
+.plate{background:var(--sign);color:#fff;border-radius:var(--r-plate);padding:10px;box-shadow:0 1px 0 var(--sign-2),0 10px 24px -14px rgba(22,74,46,.55)}
+.plate-in{border:2px solid rgba(255,255,255,.9);border-radius:8px;padding:22px 24px 18px}
+.plate .when{font-size:15px;opacity:.85}
+.plate .head{display:flex;align-items:center;gap:14px;margin:6px 0 2px}
+.plate .dot{flex:none;width:30px;height:30px;border-radius:50%;background:var(--c);box-shadow:0 0 0 3px #fff}
+.plate .head strong{font-size:clamp(28px,3.4vw,38px);font-weight:800;letter-spacing:-0.03em;line-height:1.15}
+.plate .sub{font-size:18px;font-weight:600;margin:0 0 14px 44px}
+.plate dl{margin:0;border-top:1px solid rgba(255,255,255,.35)}
+.plate dl div{display:grid;grid-template-columns:6.5em minmax(0,1fr);gap:12px;padding:9px 0;border-bottom:1px solid rgba(255,255,255,.2);font-size:15px}
+.plate dt{opacity:.8}.plate dd{margin:0}
+.alt{background:var(--paper);border:1px solid var(--line);border-radius:var(--r-ctl);padding:14px 16px;margin-top:14px;font-size:15px}
+.alt p{margin:4px 0}
+/* 달력 */
+.cal{display:grid;grid-template-columns:repeat(7,minmax(0,1fr));gap:3px;max-width:420px;margin-top:6px}
+.cal div{aspect-ratio:1/0.78;border-radius:4px;padding:3px 5px;font-size:12px;background:var(--c,transparent);color:#fff;font-variant-numeric:tabular-nums}
+.cal .h{background:none;color:var(--mut);aspect-ratio:auto;text-align:center}
+.cal .lt{color:var(--ink)}.cal .sel{box-shadow:inset 0 0 0 2px var(--ink);font-weight:800}
+.legend{display:flex;flex-wrap:wrap;gap:4px 16px;font-size:13px;color:var(--mut);margin:10px 0}
+.legend i{display:inline-block;width:11px;height:11px;border-radius:2px;margin-right:6px;vertical-align:-1px}
+/* 14년 띠 */
+.lede{font-size:clamp(18px,2vw,21px);line-height:1.55;max-width:56ch}
+.lede em{font-style:normal;font-weight:800;color:var(--ev)}
+.years{margin-top:18px;background:var(--paper);border:1px solid var(--line);border-radius:var(--r-ctl);padding:16px 18px 10px}
+.yr{display:grid;grid-template-columns:44px minmax(0,1fr) 112px;gap:10px;align-items:center;height:22px}
+.yr .y{font-size:13px;color:var(--mut);text-align:right;font-variant-numeric:tabular-nums}
+.yr svg{width:100%;height:13px;display:block}
+.yr .v{display:grid;grid-template-columns:34px 1fr;gap:6px;align-items:center;font-size:13px;font-variant-numeric:tabular-nums;text-align:right}
+.yr .v span{height:8px;background:var(--ev);border-radius:0 2px 2px 0}
+.yr.hd{height:auto;margin-bottom:4px}.yr.hd .v{display:block;font-size:12px;color:var(--mut);text-align:left;line-height:1.3}
+.axis{position:relative;height:18px;font-size:12px;color:var(--mut)}.axis span{position:absolute;transform:translateX(-50%)}
+@media(max-width:600px){.yr{grid-template-columns:34px minmax(0,1fr) 46px}.yr .v{grid-template-columns:1fr}.yr .v span{display:none}}
+/* 표 */
+.row{display:flex;flex-wrap:wrap;gap:12px;align-items:end;margin:14px 0}.row label{display:grid;gap:4px;font-size:14px;color:var(--mut)}
+table{border-collapse:collapse;width:100%;font-size:14px;background:var(--paper)}
+th,td{border-bottom:1px solid var(--line);padding:9px 10px;text-align:left;vertical-align:top}
+th{font-weight:650;color:var(--mut);font-size:13px;background:#F6F8F3}
+td.n,th.n{text-align:right;font-variant-numeric:tabular-nums}
+td.n{white-space:nowrap}#cmp td:first-child{white-space:nowrap}
+.flag{color:var(--build);font-weight:700}
+.scroll{overflow-x:auto;border:1px solid var(--line);border-radius:var(--r-ctl)}
+.note{font-size:14px;color:var(--mut);max-width:70ch}
+ul.src{padding-left:1.2em;max-width:76ch}ul.src li{margin:6px 0}
+footer{padding:28px 0 40px;font-size:13px;color:var(--mut)}
+[hidden]{display:none!important}
+@media(max-width:600px){.brand span{display:none}.plate .sub{font-size:16px;margin-left:0}.plate-in{padding:18px 16px 14px}table{font-size:13px}.stack thead{display:none}.stack tr{display:grid;padding-block:10px;border-bottom:1px solid var(--line)}.stack td{display:flow-root;border:0;padding:3px 10px;padding-inline-start:10em;text-align:start}.stack td::before{content:attr(data-l);float:inline-start;width:9em;margin-inline-start:-9.4em;color:var(--mut)}}
+</style><script>new MutationObserver(()=>{for(const c of document.querySelectorAll('.stack td:not([data-l])')){let i=0,p=c;while(p=p.previousElementSibling)i+=p.colSpan;c.dataset.l=c.closest('table').rows[0].cells[i]?.textContent||''}}).observe(document,{childList:true,subtree:true})</script></head><body>
+<header class="top"><div class="wrap">
+<div class="brand"><b>열린잔디</b><span>올림픽공원 88잔디마당 이용 안내와 대관 일정 비교</span></div>
+<nav aria-label="바로가기"><a href="#visit">날짜 확인</a><a href="#years">14년 기록</a><a href="#rent">대관 후보 비교</a><a href="#basis">근거와 한계</a></nav>
+</div></header>
+
+<main>
+<section id="visit"><div class="wrap">
+<p class="disclaim">2026 한국체육산업개발 공공데이터 활용 경진대회 출품 시연판입니다. 기관 공식 서비스가 아닙니다.</p>
+<div class="hero">
+<div class="intro">
+<h1><span>이 날짜에 88잔디마당을</span> <span>이용할 수 있을까요?</span></h1>
+<p>여러 공식 자료에 나뉘어 있는 개방 기준, 공연·행사 일정, 공사 공지를 날짜별로 모아 근거와 함께 보여 줍니다. 확인되지 않는 부분이 있으면 방문 전에 확인할 내용을 알려 드립니다. 기관 담당자는 아래 <a href="#rent">대관 후보 비교</a>에서 후보 일정이 기존 행사와 얼마나 겹치는지 볼 수 있습니다.</p>
+<div class="pick">
+<label>방문 날짜<input type="date" id="cDate" value="2026-12-01" min="2013-01-01" max="2027-12-31"></label>
+<button class="chip" type="button" data-d="today">오늘</button>
+<button class="chip" type="button" data-d="sat">이번 토요일</button>
+<button class="chip" type="button" data-d="2025-06-14">행사일 예시</button>
+</div>
+</div>
+<div class="calbox">
+<h3 id="calTitle"></h3>
+<div class="cal" id="cal"></div>
+<div class="legend"><span><i style="background:var(--open)"></i>기준 개방기간</span><span><i style="background:var(--ev)"></i>공연·행사</span><span><i style="background:var(--pad)"></i>행사 전후일</span><span><i style="background:var(--chk)"></i>자료별 개방 기준 차이</span><span><i style="background:var(--closed)"></i>잔디 보호 통제기간</span><span><i style="background:var(--build)"></i>공사 예정기간</span></div>
+</div>
+<div class="side">
+<div class="plate" id="cOut" aria-live="polite"></div>
+<div class="alt">
+<p><b>88잔디마당 이용이 제한되는 경우</b></p>
+<p>나홀로나무, 피크닉장, 가족놀이동산 잔디는 잔디시설정보에 연중 개방으로 등록돼 있습니다(임시 통제 가능). 88마당 통제기간에는 몽촌토성 구역도 이용할 수 있습니다(기관 답변, 2026.4.8).</p>
+<p class="mut">잔디·조경 관련 문의: 공원서비스팀 조경관리 <span style="white-space:nowrap">(02-2180-3815)</span></p>
+</div>
+</div>
+</div>
+</div></section>
+
+<section id="years"><div class="wrap">
+<h2>88잔디마당의 14년 행사 기록</h2>
+<p class="lede" id="lede"></p>
+<div class="years">
+<div class="yr hd"><span></span><div class="legend" style="margin:0"><span><i style="background:var(--closed)"></i>통제기간(11월~5월)</span><span><i style="background:var(--chk)"></i>자료별 기준 차이(5/15~5/31)</span><span><i style="background:var(--open)"></i>개방기간</span><span><i style="background:var(--ev)"></i>공연·행사일</span><span><i style="background:var(--build)"></i>공사 예정기간</span></div><div class="v">개방기간 주말 중 행사일</div></div>
+<div id="strips"></div>
+<div class="yr" style="height:auto"><span></span><div class="axis"><span style="left:0%;transform:none">1월</span><span style="left:24.7%">4월</span><span style="left:49.6%">7월</span><span style="left:74.8%">10월</span></div><span></span></div>
+</div>
+<p class="note">한 칸이 하루입니다. 현재 공개된 개방 기준(6/1~10/31)을 과거 행사 기록에 적용한 그림이라 과거에 실제로 열렸는지와는 다를 수 있습니다. 행사일은 공연일만 셌고 설치·철거일은 넣지 않았습니다. 2020년에는 수집한 공식 일정에서 88잔디마당 행사가 확인되지 않았습니다. 행사일이라고 해서 출입이 통제됐다는 뜻은 아닙니다.</p>
+</div></section>
+
+<section id="rent"><div class="wrap">
+<h2>대관 후보 일정 비교 (기관 담당자용)</h2>
+<p>후보 일정을 넣으면 기존 행사와의 주말 중첩, 행사 간격, 행사가 확인되지 않은 가장 긴 연속 기간을 나란히 계산합니다. 승인 여부나 잔디 생육 효과는 판정하지 않습니다.</p>
+<div class="row">
+<label>기준 연도<select id="aYear"></select></label>
+<label>개방기간 기준<select id="aSeason"><option value="practice">운영 답변 기준 5/15~10/31</option><option value="csv">공개데이터 기준 6/1~10/31</option></select></label>
+<label>설치·철거 가정<select id="aPad"><option value="0">공연일만</option><option value="1">전후 1일</option><option value="2">전후 2일</option></select></label>
+<label>장소 표기 불명확 행사<select id="aAmb"><option value="0">제외</option><option value="1">포함</option></select></label>
+</div>
+<div class="scroll" style="max-width:560px"><table id="cand"><thead><tr><th>후보</th><th>시작일</th><th>종료일</th></tr></thead><tbody></tbody></table></div>
+<div class="scroll" style="margin-top:14px"><table class="stack" id="cmp"></table></div>
+<p class="note">추가 주말 중첩은 기존 행사일과 겹치지 않는 새 주말 행사일 수입니다. 최장 연속 행사 미확인 기간은 개방기간 안에서 행사가 확인되지 않은 가장 긴 연속 일수이며, 잔디 회복기간을 뜻하지 않습니다. 기본으로 넣어 둔 후보 A·B·C는 가상 일정입니다.</p>
+</div></section>
+
+<section id="basis"><div class="wrap">
+<h2>근거와 한계</h2>
+<p>연도별 수치는 장소가 88잔디마당으로 확정된 행사만 셌습니다. 두 개방 기준으로 모두 계산했습니다.</p>
+<div class="scroll"><table class="stack" id="yt"></table></div>
+<h3>자료</h3>
+<ul class="src">
+<li>행사 일정은 한국체육산업개발 올림픽공원 공연·행사 일정(옥외/기타)에서 2013~2026년분을 모았습니다. 공연일 기준이며 대관 준비·철거 승인기간은 공개되지 않았습니다.</li>
+<li>개방 규정은 공공데이터포털 잔디시설정보(88마당 6/1~10/31 개방, 11/1~이듬해 5/31 통제)와 고객의 소리 답변(2026.4.8, 5월 중순~10월 개방)을 썼습니다. 두 자료의 개방 시작일이 달라 둘 다 계산합니다. 답변의 ‘5월 중순’은 계산을 위해 5월 15일로 두었습니다.</li>
+<li>공사 일정은 공지사항 ‘88잔디마당 잔디 환경개선 공사 일정 변경 안내’(2026.2.25)를 따랐습니다. 공사 기간은 2026년 11월~2027년 3월이며 진행 상황에 따라 바뀔 수 있습니다.</li>
+<li>장소가 ‘올림픽공원’ 또는 ‘올림픽공원 일원’으로만 적힌 행사 8건은 장소 불명확으로 따로 두고, 넣은 결과와 뺀 결과를 모두 냅니다.</li>
+<li>잔디 훼손 정도, 실제 출입 통제일, 관람객 밀도는 자료가 없어 다루지 않았습니다.</li>
+</ul>
+</div></section>
+</main>
+<footer><div class="wrap">열린잔디 시연판. 자료 기준일 2026년 12월 1일.</div></footer>
+<script>
+const EV=[["2013-06-15", "2013-06-15", "2013 뮤즈 인시티 페스티벌", "88 잔디마당, 한얼마당", 1], ["2013-09-14", "2013-09-15", "조수미 파크콘서트〈라 판타지아〉", "88잔디마당", 1], ["2013-10-11", "2013-10-13", "2013 조이올팍페스티벌", "핸드볼경기장, 88잔디마당, 한얼광장 등", 1], ["2014-05-16", "2014-05-16", "제8회 서울재즈페스티벌 2014 SPECIAL OPENING NIGHT", "체조경기장, 88잔디마당", 1], ["2014-09-27", "2014-09-28", "2014 조이올팍페스티벌", "올림픽공원 일원", 0], ["2014-09-21", "2014-09-21", "2014 크레디아 파크콘서트 - 디즈니 인 콘서트", "올림픽공원 88잔디마당", 1], ["2014-09-20", "2014-09-20", "2014 크레디아 파크콘서트 - 로맨티스트", "올림픽공원 88잔디마당", 1], ["2014-10-08", "2014-10-08", "머라이어 캐리 내한공연", "올림픽공원 88잔디마당", 1], ["2015-05-23", "2015-05-25", "제9회 서울재즈페스티벌 2015", "올림픽공원 88잔디마당", 1], ["2015-05-02", "2015-05-03", "뷰티풀 민트 라이프 2015", "올림픽공원 88잔디마당, 88호수 수변무대", 1], ["2015-06-06", "2015-06-06", "2015 뮤즈 인시티 페스티벌", "올림픽공원 88잔디마당", 1], ["2015-09-19", "2015-09-20", "2015 조이올팍페스티벌", "올림픽공원 일원", 0], ["2015-09-06", "2015-09-06", "2015 크레디아 파크콘서트 - 정명훈 파크콘서트", "올림픽공원 88잔디마당", 1], ["2015-09-05", "2015-09-05", "2015 크레디아 파크콘서트 - 디즈니 인 콘서트2", "올림픽공원 88잔디마당", 1], ["2015-10-17", "2015-10-18", "그랜드 민트 페스티벌 2015", "올림픽공원", 0], ["2016-05-27", "2016-05-29", "제10회 서울재즈페스티벌 2016", "88잔디마당", 1], ["2016-09-24", "2016-09-25", "2016 조이올팍페스티벌", "올림픽공원 일원", 0], ["2016-09-04", "2016-09-04", "2016 크레디아 파크콘서트 - 디즈니 인 콘서트", "88잔디마당", 1], ["2016-09-03", "2016-09-03", "2016 크레디아 파크콘서트 - 피아노 파라디소", "88잔디마당", 1], ["2017-04-23", "2017-04-23", "2017 뮤즈 인시티 페스티벌", "올림픽공원 88잔디마당", 1], ["2017-09-23", "2017-09-24", "2017 조이올팍페스티벌", "올림픽공원 일원", 0], ["2017-09-10", "2017-09-10", "디즈니 인 콘서트 - 2017 파크콘서트", "올림픽공원 88잔디마당", 1], ["2017-09-09", "2017-09-09", "장사익 파크콘서트 - 2017 파크콘서트", "올림픽공원 88잔디마당", 1], ["2017-10-29", "2017-10-29", "에드 시런(Ed Sheeran) 내한공연", "올림픽공원 88잔디마당", 1], ["2018-05-26", "2018-05-27", "FINE DAY Festival 2018", "88잔디마당, 88호수수변무대, 한얼광장", 1], ["2018-05-12", "2018-05-13", "뷰티풀 민트 라이프 2018", "올림픽공원", 0], ["2018-06-16", "2018-06-17", "2018 파크 뮤직 페스티벌", "88잔디마당", 1], ["2018-09-09", "2018-09-09", "조수미 파크콘서트 - 2018 파크콘서트", "88잔디마당", 1], ["2018-09-08", "2018-09-08", "디즈니 인 콘서트 - 2018 파크콘서트", "88잔디마당", 1], ["2018-10-20", "2018-10-21", "그랜드 민트 페스티벌 2018", "88잔디마당, 체조경기장, 핸드볼경기장", 1], ["2019-05-25", "2019-05-26", "제13회 서울재즈페스티벌 2019", "올림픽공원", 0], ["2019-05-11", "2019-05-12", "뷰티풀 민트 라이프 2019", "88잔디마당", 1], ["2019-06-22", "2019-06-23", "BTS 5TH MUSTER [MAGIC SHOP]", "88잔디마당", 1], ["2019-06-15", "2019-06-16", "서울 파크 뮤직 페스티벌 2019", "88잔디마당, 핸드볼경기장, 88호수수변무대", 1], ["2019-07-24", "2019-07-24", "2019 제이슨 므라즈 내한공연", "88잔디마당", 1], ["2019-09-21", "2019-09-22", "2019 조이올팍페스티벌", "88잔디마당", 1], ["2019-09-08", "2019-09-08", "요요 마 바흐 프로젝트", "88잔디마당", 1], ["2019-09-07", "2019-09-07", "디즈니 인 콘서트 - 2019 CREDIA PARK CONCERT", "88잔디마당", 1], ["2019-10-19", "2019-10-20", "그랜드 민트 페스티벌 2019", "88잔디마당", 1], ["2019-10-05", "2019-10-06", "The 3rd SLOW LIFE SLOW LIVE 2019", "88잔디마당", 1], ["2021-06-26", "2021-06-27", "뷰티풀 민트 라이프 2021", "88잔디마당", 1], ["2022-04-30", "2022-05-01", "WONDERLAND FESTIVAL 2022", "88잔디마당", 1], ["2022-05-27", "2022-05-29", "제14회 서울재즈페스티벌 2022", "88잔디마당", 1], ["2022-05-14", "2022-05-15", "뷰티풀 민트 라이프 2022", "88잔디마당", 1], ["2022-06-25", "2022-06-26", "2022 서울파크뮤직페스티벌", "88잔디마당", 1], ["2022-06-10", "2022-06-12", "청춘페스티벌 2022 : 오히려 좋아", "88잔디마당", 1], ["2022-08-27", "2022-08-28", "2022 RESFFECT FESTIVAL", "88잔디마당", 1], ["2022-09-24", "2022-09-25", "2022 조이올팍페스티벌", "88잔디마당", 1], ["2022-09-16", "2022-09-18", "리슨어게인 페스티벌 2022", "88잔디마당", 1], ["2022-09-03", "2022-09-04", "뉴페스타 2022", "88잔디마당", 1], ["2022-10-22", "2022-10-23", "그랜드 민트 페스티벌 2022", "88잔디마당", 1], ["2022-10-08", "2022-10-09", "제4회 슬로우 라이프 슬로우 라이브 2022", "88잔디마당", 1], ["2022-10-01", "2022-10-02", "2022 Theatre LEE MOON SAE in the PARK", "88잔디마당", 1], ["2023-05-26", "2023-05-28", "제15회 서울재즈페스티벌 2023", "88잔디마당", 1], ["2023-05-13", "2023-05-14", "뷰티풀 민트 라이프 2023", "88잔디마당", 1], ["2023-06-24", "2023-06-25", "2023 서울파크뮤직페스티벌", "88잔디마당", 1], ["2023-06-10", "2023-06-11", "2023 Weverse Con Festival", "88잔디마당", 1], ["2023-06-03", "2023-06-04", "톤앤뮤직 페스티벌 2023", "88잔디마당", 1], ["2023-09-16", "2023-09-17", "2023 조이올팍페스티벌", "88잔디마당", 1], ["2023-09-02", "2023-09-03", "리스펙 페스티벌 2023", "88잔디마당", 1], ["2023-10-21", "2023-10-22", "그랜드 민트 페스티벌 2023", "88잔디마당, 88호수수변무대, 우리금융아트홀", 1], ["2023-10-07", "2023-10-09", "제5회 슬로우 라이프 슬로우 라이브 2023", "88잔디마당", 1], ["2024-04-27", "2024-04-28", "2024 LOVESOME - 마음 방울 채집", "KSPO DOME(올림픽체조경기장), 88잔디마당", 1], ["2024-05-31", "2024-06-02", "제16회 서울재즈페스티벌 2024", "88잔디마당, 88호수수변무대, KSPO DOME, 핸드볼경기장", 1], ["2024-05-11", "2024-05-12", "Beautiful Mint Life 2024", "88잔디마당, 88호수수변무대, 핸드볼경기장", 1], ["2024-06-29", "2024-06-30", "2024 서울파크뮤직페스티벌", "88잔디마당, 88호수수변무대", 1], ["2024-06-22", "2024-06-22", "2024 마비노기 20주년 판타지 파티", "88잔디마당", 1], ["2024-06-15", "2024-06-16", "톤앤뮤직 페스티벌 2024", "88잔디마당", 1], ["2024-06-08", "2024-06-09", "코리아 메모리얼 페스타", "88잔디마당", 1], ["2024-09-08", "2024-09-08", "2024 크레디아 파크콘서트 - 손열음: 랩소디 인 블루", "88잔디마당", 1], ["2024-10-26", "2024-10-27", "그랜드 민트 페스티벌 2024 (1주차)", "88잔디마당", 1], ["2024-11-02", "2024-11-03", "그랜드 민트 페스티벌 2024 (2주차)", "88잔디마당", 1], ["2024-10-11", "2024-10-13", "제6회 슬로우 라이프 슬로우 라이브 2024", "88잔디마당", 1], ["2024-10-05", "2024-10-05", "2024 아트 포레스트 페스티벌", "88잔디마당", 1], ["2025-05-30", "2025-06-01", "제17회 서울재즈페스티벌 2025", "KSPODOME 88잔디마당 올림픽홀", 1], ["2025-06-28", "2025-06-29", "2025 서울파크뮤직페스티벌", "KSPO DOME,88잔디마당", 1], ["2025-06-13", "2025-06-15", "뷰티풀 민트 라이프 2025", "88잔디마당", 1], ["2025-09-20", "2025-09-21", "KB 조이올팍 페스티벌 2025", "올림픽공원 88잔디마당", 1], ["2025-09-06", "2025-09-07", "Someday Festival 2025 - week 1", "올림픽공원 88잔디마당", 1], ["2025-10-18", "2025-10-19", "그랜드 민트 페스티벌 2025", "올림픽공원", 0], ["2026-05-22", "2026-05-24", "제18회 서울재즈페스티벌 2026", "올림픽공원(88잔디마당, KSPO DOME, 티켓링크 라이브 아레나, 88호수수변무대)", 1], ["2026-06-20", "2026-06-21", "2026 서울파크뮤직페스티벌", "올림픽공원 88잔디마당, 티켓링크 라이브 아레나", 1], ["2026-06-06", "2026-06-07", "2026 Weverse Con Festival - GREEN PASS", "올림픽공원 KSPO DOME, 88잔디마당", 1], ["2026-09-19", "2026-09-20", "KB 조이올팍 페스티벌 2026", "올림픽공원 88잔디마당", 1], ["2026-09-05", "2026-09-06", "2026 성시경 with friends", "올림픽공원 88잔디마당", 1], ["2026-10-17", "2026-10-18", "그랜드 민트 페스티벌 2026", "KSPO DOME, 티켓링크라이브아레나, 88잔디마당, 88호수수변무대", 1]];
+{
+const $=s=>document.querySelector(s);
+const esc=s=>String(s).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+const P=s=>{const [y,m,d]=s.split('-').map(Number);return new Date(Date.UTC(y,m-1,d))};
+const I=d=>d.toISOString().slice(0,10);
+const add=(d,n)=>new Date(d.getTime()+n*864e5);
+const span=(a,b)=>{const o=[];for(let d=P(a);d<=P(b);d=add(d,1))o.push(d);return o};
+const BUILD=['2026-11-01','2027-03-31'];
+const SEASON={csv:['06-01','10-31'],practice:['05-15','10-31']};
+const YEARS=[...new Set(EV.map(e=>+e[0].slice(0,4)))].sort((a,b)=>a-b);
+const evDays=(y,amb,pad,extra=[])=>{const s=new Set();for(const e of [...EV.filter(e=>amb||e[4]),...extra])for(const d of span(e[0],e[1]))for(let k=-pad;k<=pad;k++){const x=add(d,k);if(x.getUTCFullYear()===y)s.add(I(x))}return s};
+const seasonDays=(y,k)=>span(`${y}-${SEASON[k][0]}`,`${y}-${SEASON[k][1]}`);
+const isWk=d=>{const w=d.getUTCDay();return w===0||w===6};
+const evOn=iso=>EV.filter(e=>e[0]<=iso&&iso<=e[1]);
+function classify(iso){
+  const d=P(iso),m=d.getUTCMonth()+1,day=d.getUTCDate(),evs=evOn(iso);
+  const build=iso>=BUILD[0]&&iso<=BUILD[1];
+  const base=(m>=11||m<=4||(m===5&&day<15))?'closed':(m===5?'mismatch':'open');
+  const near=!evs.length&&(evOn(I(add(d,-1))).length||evOn(I(add(d,1))).length);
+  const rows=[['개방 기준',base==='closed'?'기준 통제기간 (공개데이터 11/1~5/31, 기관 답변 11월~5월 초순)':base==='mismatch'?'자료별 안내 기준 차이 (잔디시설정보·FAQ 6/1 개방, 기관 답변 5월 중순 개방)':'기준 개방기간'],
+    ['공연·행사',evs.length?'행사 확인: '+evs.map(e=>e[2]+(e[4]?'':' (장소 표기 불명확)')).join(', '):near?'행사 전후일 (준비·철거 일정 미공개)':'확인된 행사 없음'],
+    ['공사',build?'잔디 환경개선 공사 예정기간 (2026.2.25 공지, 2026.11~2027.3, 변동 가능)':'해당 없음']];
+  let k,t;
+  if(build){k='build';t='공사 예정기간: 공지된 공사 기간이며, 실제 출입 통제 여부는 이용 전 확인 필요'}
+  else if(base==='closed'){k='closed';t=evs.length?'기준 통제기간, 행사 기록 있음: 이용 전 확인 필요':'기준 통제기간: 계절별 잔디 보호 기준에 따른 통제기간'}
+  else if(evs.length){k='ev';t='행사 확인: 일반 이용 가능 여부는 이용 전 확인 필요'}
+  else if(base==='mismatch'){k='chk';t='자료별 개방 기준 차이: 공개자료마다 개방 시작일 안내가 달라 이용 전 확인 필요'}
+  else if(near){k='pad';t='행사 전후일: 준비·철거 일정이 공개되지 않아 이용 전 확인 필요'}
+  else{k='open';t='기준 개방기간: 확인된 행사 없음'}
+  const c={build:'var(--build)',closed:'var(--closed)',ev:'var(--ev)',chk:'var(--chk)',pad:'var(--pad)',open:'var(--open)'}[k];
+  return{k,c,t,rows,evs};
+}
+const COL={build:'#6b4f36',closed:'#c9b9a5',ev:'#e8590c',chk:'#f2c230',pad:'#f7b98f',open:'#2f9e44'};
+function rate(y,k,amb,pad,extra=[]){const ed=evDays(y,amb,pad,extra),S=seasonDays(y,k),W=S.filter(isWk),o=W.filter(d=>ed.has(I(d))),G=W.filter(d=>[6,9,10].includes(d.getUTCMonth()+1)),og=G.filter(d=>ed.has(I(d)));
+  let best=0,cur=0;for(const d of S){cur=ed.has(I(d))?0:cur+1;best=Math.max(best,cur)}
+  const inS=new Set(S.map(I));const out=[...evDays(y,amb,0,extra)].filter(x=>!inS.has(x)).length;
+  return{W:W.length,o:o.length,r:o.length/W.length,G:G.length,og:og.length,rg:og.length/G.length,free:best,out}}
+const pct=x=>Math.round(x*100)+'%';
+
+const YS=[...YEARS];if(!YS.includes(2020))YS.splice(YS.indexOf(2021),0,2020);
+/* 요약 문장 */
+{const avg=(ys)=>ys.reduce((s,y)=>s+rate(y,'csv',0,0).r,0)/ys.length;
+ const a=avg([2013,2014,2015,2016,2017,2018]),b=avg([2022,2023,2024,2025,2026]);
+ const jun=seasonDays(2024,'csv').filter(d=>isWk(d)&&d.getUTCMonth()===5),ed=evDays(2024,0,0),jn=jun.filter(d=>ed.has(I(d))).length;
+ $('#lede').innerHTML=`개방기간 주말 가운데 공연·행사가 있던 날의 비중은 2013~18년 평균 ${pct(a)}에서 2022~26년 평균 ${pct(b)}로 늘었습니다. 2024년 6월에는 주말 ${jun.length}일 중 ${jn}일이 행사일이었습니다. 2026년 11월부터 2027년 3월까지는 잔디 환경개선 공사가 예정돼 있습니다.`}
+
+/* 연간 띠 */
+{const mx=Math.max(...YS.map(y=>rate(y,'csv',0,0).r));
+ $('#strips').innerHTML=YS.map(y=>{const days=span(`${y}-01-01`,`${y}-12-31`),w=100/days.length;
+  const runs=[];days.forEach((d,i)=>{const k=classify(I(d)).k;const r=runs[runs.length-1];if(r&&r.k===k)r.n++;else runs.push({k,i,n:1})});
+  const r=rate(y,'csv',0,0).r;
+  return `<div class="yr"><span class="y">${y}</span><svg viewBox="0 0 100 10" preserveAspectRatio="none" shape-rendering="crispEdges" role="img" aria-label="${y}년 잔디 상태">${runs.map(r=>`<rect x="${(r.i*w).toFixed(3)}" y="0" width="${(r.n*w).toFixed(3)}" height="10" fill="${COL[r.k]}"/>`).join('')}</svg><div class="v"><b>${pct(r)}</b><span style="width:${(r/mx*100).toFixed(1)}%"></span></div></div>`}).join('')}
+
+/* 시민 */
+const WD=['일','월','화','수','목','금','토'];
+function citizen(){const iso=$('#cDate').value||'2026-12-01',c=classify(iso),d=P(iso);
+ const [head,sub]=c.t.split(': ');
+ $('#cOut').innerHTML=`<div class="plate-in" style="--c:${c.c}"><div class="when">${d.getUTCFullYear()}년 ${d.getUTCMonth()+1}월 ${d.getUTCDate()}일 ${WD[d.getUTCDay()]}요일 88잔디마당</div><div class="head"><span class="dot"></span><strong>${esc(head)}</strong></div><p class="sub">${esc(sub||'')}</p><dl>${c.rows.map(r=>`<div><dt>${esc(r[0])}</dt><dd>${esc(r[1])}</dd></div>`).join('')}</dl></div>`;
+ const d0=P(iso.slice(0,8)+'01'),y=d0.getUTCFullYear(),m=d0.getUTCMonth();$('#calTitle').textContent=`${y}년 ${m+1}월 88잔디마당`;
+ const cells=WD.map(x=>`<div class="h">${x}</div>`);for(let i=0;i<d0.getUTCDay();i++)cells.push('<div></div>');
+ for(let x=d0;x.getUTCMonth()===m;x=add(x,1)){const q=classify(I(x));cells.push(`<div class="${['chk','pad','closed'].includes(q.k)?'lt':''}${I(x)===iso?' sel':''}" style="--c:${COL[q.k]}" title="${esc(q.t)}">${x.getUTCDate()}</div>`)}
+ $('#cal').innerHTML=cells.join('')}
+document.querySelectorAll('.chip').forEach(b=>b.addEventListener('click',()=>{let v=b.dataset.d;const now=new Date(),t=new Date(Date.UTC(now.getFullYear(),now.getMonth(),now.getDate()));
+ if(v==='today')v=I(t);else if(v==='sat')v=I(add(t,(6-t.getUTCDay()+7)%7||7));$('#cDate').value=v;citizen()}));
+$('#cDate').addEventListener('input',citizen);
+
+/* 기관 */
+const CAND=[['후보 A','2025-06-06','2025-06-08'],['후보 B','2025-09-12','2025-09-14'],['후보 C','2025-07-18','2025-07-20']];
+$('#aYear').innerHTML=YEARS.map(y=>`<option${y===2025?' selected':''}>${y}</option>`).join('');
+$('#cand tbody').innerHTML=CAND.map((c,i)=>`<tr><td>${c[0]}</td><td><input type="date" id="cs${i}" value="${c[1]}"></td><td><input type="date" id="ce${i}" value="${c[2]}"></td></tr>`).join('');
+function admin(){const y=+$('#aYear').value,k=$('#aSeason').value,pad=+$('#aPad').value,amb=+$('#aAmb').value;
+ const base=rate(y,k,amb,pad),bd=evDays(y,amb,pad),S=new Set(seasonDays(y,k).map(I));
+ const evs=EV.filter(e=>(amb||e[4])&&+e[0].slice(0,4)===y);
+ const rows=[['기존 일정','','','','',pct(base.r)+` (${base.o}/${base.W})`,pct(base.rg),'','',base.free+'일']];
+ CAND.forEach((c,i)=>{const s=$('#cs'+i).value,e=$('#ce'+i).value;if(!s||!e||e<s||+s.slice(0,4)!==y){rows.push([c[0],'연도·날짜 확인 필요','','','','','','','',''])
+  ;return}
+  const cd=span(s,e).map(I),cp=new Set();for(const x of cd)for(let k2=-pad;k2<=pad;k2++)cp.add(I(add(P(x),k2)));
+  const conf=cd.filter(x=>!S.has(x)||(x>=BUILD[0]&&x<=BUILD[1])).length,dup=[...cp].filter(x=>bd.has(x)).length;
+  const r=rate(y,k,amb,pad,[[s,e,c[0],'',1]]);
+  const prev=evs.filter(v=>v[1]<s).map(v=>Math.round((P(s)-P(v[1]))/864e5)-1),next=evs.filter(v=>v[0]>e).map(v=>Math.round((P(v[0])-P(e))/864e5)-1);
+  rows.push([c[0],`${s.slice(5)}~${e.slice(5)} (${cd.length}일)`,conf?`<span class="flag">통제·공사 예정기간 ${conf}일</span>`:'없음',dup?dup+'일':'없음',`+${r.o-base.o}일`,pct(r.r)+` (${r.o}/${r.W})`,pct(r.rg),prev.length?Math.min(...prev)+'일':'',next.length?Math.min(...next)+'일':'',r.free+'일'])});
+ const H=['구분','일정','통제·공사 예정기간 중첩','기존 행사와 겹침','추가 주말 중첩','변경 후 주말 중첩률','6·9·10월 주말 중첩률','직전 행사와 간격','직후 행사와 간격','최장 연속 행사 미확인 기간'];
+ $('#cmp').innerHTML='<thead><tr>'+H.map((h,i)=>`<th class="${i>3?'n':''}">${h}</th>`).join('')+'</tr></thead><tbody>'+rows.map(r=>'<tr>'+r.map((v,i)=>`<td class="${i>3?'n':''}">${v}</td>`).join('')+'</tr>').join('')+'</tbody>'}
+document.querySelectorAll('#rent select,#rent input').forEach(x=>x.addEventListener('input',admin));
+
+/* 근거 */
+$('#yt').innerHTML='<thead><tr><th>연도</th><th class="n">행사 수</th><th class="n">주말 중 행사일 (6/1~10/31)</th><th class="n">주말 중 행사일 (5/15~10/31)</th><th class="n">6·9·10월 주말 중 행사일</th><th class="n">5/15~10/31 밖 행사일</th><th class="n">최장 연속 행사 미확인 기간 (5/15~10/31)</th></tr></thead><tbody>'+
+ YS.map(y=>{const a=rate(y,'csv',0,0),b=rate(y,'practice',0,0);return `<tr><td>${y}</td><td class="n">${EV.filter(e=>e[4]&&+e[0].slice(0,4)===y).length}건</td><td class="n">${pct(a.r)}</td><td class="n">${pct(b.r)}</td><td class="n">${pct(a.rg)}</td><td class="n">${b.out}일</td><td class="n">${b.free}일</td></tr>`}).join('')+'</tbody>';
+citizen();admin();
+}</script></body></html>
